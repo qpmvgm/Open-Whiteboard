@@ -3,15 +3,5 @@
   "version": 1,
   "salt": "hduX7AZxz+6P2VsMB6WoPQ==",
   "iterations": 600000,
-  "boards": [
-    {
-      "id": "d5637e6fd5f6d48d035d72c5",
-      "box": {
-        "v": 1,
-        "z": 0,
-        "iv": "wqZkJ3Fhtc3exmIu",
-        "ct": "j/FixC3nbA5F4qauUkPsd3ksxanMRKsQRzrwPrcm7uuP79VGCd6K4FQJVQTnQc+GN7hW9YZirGoJFp75T4W8JM00PXqcjci46j5+CmCPd8hX43afPOsDR7EESRnhBPCYd2MZEOodT5p48/+KmfO4KEWbFuq6AmF421CU5RvgrM8xZbfixTW8h+XMUPIhmZZW0zP/kd4ZMZq4cx7ywN0rgUbW5YofrXHFF6logSoI8FpCzWKPMNV5KKDZOSbyO7G99GDREb1cam+otkHudsZcT38CxfgqP6KX7rdSaly5UJLKKZI37dcI/wcvO4B003rd5tQFKwHxHPSJhyF9I+bOpH/Fvqv9ovY2yshW2OfVzB0gHpcHCt5IuGSdpw19altlqXtzheMoU70LUwi6wSs5Cm44MW+BC4OLynwGUkLSdD5QM/4m"
-      }
-    }
-  ]
+  "boards": []
 }
