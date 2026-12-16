@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>MVGM Procesbord</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123B6D'/%3E%3Crect x='6' y='8' width='9' height='7' rx='1.5' fill='%23FFF2A8'/%3E%3Crect x='17' y='17' width='9' height='7' rx='1.5' fill='%23D3E4FF'/%3E%3Cpath d='M15 11.5h5v5.5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Beginscherm -->
+  <main id="login" class="screen login">
+    <div class="login-card">
+      <div class="brand">
+        <span class="brand-mark">MVGM</span>
+        <span class="brand-name">Procesbord</span>
+      </div>
+      <p class="login-sub">Samen processen in kaart brengen. Open een bord met de code die je van de beheerder hebt gekregen.</p>
+      <form id="login-form" autocomplete="off" novalidate>
+        <label class="field">
+          <span>Bordcode</span>
+          <span class="code-row">
+            <input id="login-code" type="password" placeholder="XXXX-XXXX-XXXX" spellcheck="false" autocapitalize="characters" autocomplete="off">
+            <button type="button" class="icon-btn" id="login-eye" title="Code tonen of verbergen" aria-label="Code tonen of verbergen">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <label class="field">
+          <span>Je naam <small>(zichtbaar voor collega's bij wijzigingen)</small></span>
+          <input id="login-name" type="text" maxlength="40" autocomplete="name" placeholder="Voornaam Achternaam">
+        </label>
+        <button class="btn primary big" type="submit" id="login-submit">Bord openen</button>
+        <div id="login-msg" class="login-msg" role="alert"></div>
+      </form>
+      <div class="login-links">
+        <button type="button" class="link" id="btn-demo">Demo proberen</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="link" id="btn-admin-new">Nieuw bord aanmaken</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="link" id="btn-admin-token">Token vernieuwen</button>
+      </div>
+    </div>
+    <p class="login-foot">De inhoud wordt in je browser versleuteld met de bordcode voordat hij naar GitHub gaat.</p>
+  </main>
+
+  <!-- Whiteboard -->
+  <div id="app" class="screen hidden">
+    <div id="board-root"></div>
+
+    <div class="panel panel-tl">
+      <span class="brand-mark sm" title="MVGM Procesbord">MVGM</span>
+      <input id="board-title" class="title-input" maxlength="120" spellcheck="false" placeholder="Naamloos bord" aria-label="Titel van het bord">
+      <button type="button" id="sync-pill" class="sync-pill ok"><span class="dot"></span><span class="sync-label">Opgeslagen</span></button>
+      <span class="demo-badge">Demo</span>
+    </div>
+
+    <div class="panel panel-tr">
+      <button type="button" class="btn ai-btn" id="btn-ai">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg>
+        AI <span class="caret">▾</span>
+      </button>
+      <button type="button" class="btn" id="btn-export">Exporteren <span class="caret">▾</span></button>
+      <button type="button" class="btn" id="btn-share">Delen</button>
+      <button type="button" class="icon-btn" id="btn-more" title="Meer" aria-label="Meer opties">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+      </button>
+      <button type="button" class="user-chip" id="user-chip" aria-label="Gebruiker"><span class="avatar" id="user-avatar">?</span></button>
+    </div>
+
+    <nav class="panel toolbar" id="toolbar" aria-label="Gereedschap"></nav>
+
+    <div class="panel panel-br">
+      <button type="button" class="icon-btn" id="btn-wheel" aria-label="Gedrag van het scrollwiel">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v3"/></svg>
+      </button>
+      <span class="sep"></span>
+      <button type="button" class="icon-btn" id="btn-zoom-out" title="Uitzoomen" aria-label="Uitzoomen">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+      </button>
+      <button type="button" class="zoom-label" id="zoom-label" title="Zoomniveau">100%</button>
+      <button type="button" class="icon-btn" id="btn-zoom-in" title="Inzoomen" aria-label="Inzoomen">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="btn-fit" title="Alles in beeld (Shift+1)" aria-label="Alles in beeld">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      </button>
+    </div>
+
+    <div class="hint" id="hint"></div>
+
+    <div class="empty-hint hidden" id="empty-hint">
+      <h2>Leeg bord</h2>
+      <p>Dubbelklik ergens om een notitie te plaatsen, kies links een vorm, of begin met een van deze opties:</p>
+      <div class="empty-actions">
+        <button type="button" class="btn primary" id="empty-ai">Laat AI een eerste versie maken</button>
+        <button type="button" class="btn" id="empty-import">AI-resultaat inladen</button>
+        <button type="button" class="btn" id="empty-lane">Start met 3 swimlanes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/util.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/shapes.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/crypto.js"></script>
+  <script src="js/github.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
